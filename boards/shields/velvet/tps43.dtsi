@@ -50,6 +50,5 @@
         one-finger-tap;
         two-finger-tap;
         scroll;
-        flip-x;
     };
 };
