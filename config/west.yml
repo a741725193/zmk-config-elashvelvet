@@ -16,6 +16,8 @@ manifest:
       url-base: https://github.com/GPeye
     - name: tokyo2006
       url-base: https://github.com/tokyo2006
+    - name: a741725193
+      url-base: https://github.com/a741725193
   projects:
     - name: zmk
       remote: cormoran
@@ -52,7 +54,8 @@ manifest:
     #   import: true
     # TPS43 (Azoteq IQS5xx) trackpad + Studio RPC
     - name: tps43-input-module
-      remote: tokyo2006
+      remote: a741725193
+      revision: main
       import: true
     - name: zmk-behavior-runtime-sensor-rotate
       import: true
