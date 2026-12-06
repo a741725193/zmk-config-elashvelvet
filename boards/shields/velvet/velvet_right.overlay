@@ -6,7 +6,9 @@
 #include "velvet.dtsi"
 // Trackball — replaced by the TPS43 trackpad on this branch
 // #include "trackball.dtsi"
-#include "tps43.dtsi"`n#include <input/processors.dtsi>`n#include <dt-bindings/zmk/input_transform.h>
+#include "tps43.dtsi"
+#include <input/processors.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
 #include <behaviors/battery_history_request.dtsi>
 
 &default_transform {
@@ -36,6 +38,7 @@
     /* TPS43 trackpad input listener (replaces the PMW3610 trackball listener) */
     tps43_input: tps43_input {
         compatible = "zmk,input-listener";
-        device = <&tps43>;`n        input-processors = <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>;
+        device = <&tps43>;
+        input-processors = <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>;
     };
 };
