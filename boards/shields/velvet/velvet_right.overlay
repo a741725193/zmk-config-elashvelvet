@@ -7,6 +7,8 @@
 // Trackball — replaced by the TPS43 trackpad on this branch
 // #include "trackball.dtsi"
 #include "tps43.dtsi"
+#include <input/processors.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
 #include <behaviors/battery_history_request.dtsi>
 
 &default_transform {
@@ -36,5 +38,6 @@
     tps43_input: tps43_input {
         compatible = "zmk,input-listener";
         device = <&tps43>;
+        input-processors = <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>;
     };
 };
