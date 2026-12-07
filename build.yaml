@@ -1,31 +1,12 @@
 ---
-# Layer-name isolation matrix.
-# Test in order: v2c -> v2d -> v2b -> v6b.
 include:
   - board: nice_nano//zmk
-    shield: velvet_right nice_view
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_HUD_CENTRAL_CHANNELS=n -DCONFIG_ZMK_HUD_CENTRAL_OUTPUT=n -DCONFIG_ZMK_HUD_CENTRAL_MODS=n -DCONFIG_ZMK_HUD_CENTRAL_CAPS=n -DCONFIG_ZMK_HUD_CENTRAL_LAYER_SIMPLE=y -DCONFIG_ZMK_HUD_CENTRAL_LAYER_STATIC=y
-    artifact-name: hud-v2c-layer16-static
-
+    shield: velvet_left nice_view
+    artifact-name: velvet_left
   - board: nice_nano//zmk
     shield: velvet_right nice_view
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_HUD_CENTRAL_CHANNELS=n -DCONFIG_ZMK_HUD_CENTRAL_OUTPUT=n -DCONFIG_ZMK_HUD_CENTRAL_MODS=n -DCONFIG_ZMK_HUD_CENTRAL_CAPS=n -DCONFIG_ZMK_HUD_CENTRAL_LAYER_STATIC=y
-    artifact-name: hud-v2d-layer18-static
-
-  - board: nice_nano//zmk
-    shield: velvet_right nice_view
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_HUD_CENTRAL_CHANNELS=n -DCONFIG_ZMK_HUD_CENTRAL_OUTPUT=n -DCONFIG_ZMK_HUD_CENTRAL_MODS=n -DCONFIG_ZMK_HUD_CENTRAL_CAPS=n -DCONFIG_ZMK_HUD_CENTRAL_LAYER_SIMPLE=y
-    artifact-name: hud-v2b-layer16-dynamic
-
-  - board: nice_nano//zmk
-    shield: velvet_right nice_view
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_HUD_CENTRAL_LAYER_SIMPLE=y
-    artifact-name: hud-v6b-full16
-
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+    artifact-name: velvet_right
   - board: nice_nano//zmk
     shield: settings_reset
-    artifact-name: settings_reset
