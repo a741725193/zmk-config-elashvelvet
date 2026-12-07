@@ -1,13 +1,49 @@
-# This file generates the GitHub Actions matrix
 ---
+# Diagnostic matrix: each right-half firmware enables exactly one UI section.
+# Test in order; the first one that stays in the bootloader points at that section.
 include:
   - board: nice_nano//zmk
-    shield: velvet_left nice_view
-    artifact-name: velvet_left
+    shield: velvet_right nice_view
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_HUD_CENTRAL_CHANNELS=n -DCONFIG_ZMK_HUD_CENTRAL_LAYER=n -DCONFIG_ZMK_HUD_CENTRAL_OUTPUT=n -DCONFIG_ZMK_HUD_CENTRAL_MODS=n -DCONFIG_ZMK_HUD_CENTRAL_CAPS=n
+    artifact-name: hud-v0-battery-only
+
+  - board: nice_nano//zmk
+    shield: velvet_right nice_view
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_HUD_CENTRAL_LAYER=n -DCONFIG_ZMK_HUD_CENTRAL_OUTPUT=n -DCONFIG_ZMK_HUD_CENTRAL_MODS=n -DCONFIG_ZMK_HUD_CENTRAL_CAPS=n
+    artifact-name: hud-v1-channels
+
+  - board: nice_nano//zmk
+    shield: velvet_right nice_view
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_HUD_CENTRAL_CHANNELS=n -DCONFIG_ZMK_HUD_CENTRAL_OUTPUT=n -DCONFIG_ZMK_HUD_CENTRAL_MODS=n -DCONFIG_ZMK_HUD_CENTRAL_CAPS=n
+    artifact-name: hud-v2-layer
+
+  - board: nice_nano//zmk
+    shield: velvet_right nice_view
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_HUD_CENTRAL_CHANNELS=n -DCONFIG_ZMK_HUD_CENTRAL_LAYER=n -DCONFIG_ZMK_HUD_CENTRAL_MODS=n -DCONFIG_ZMK_HUD_CENTRAL_CAPS=n
+    artifact-name: hud-v3-output
+
+  - board: nice_nano//zmk
+    shield: velvet_right nice_view
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_HUD_CENTRAL_CHANNELS=n -DCONFIG_ZMK_HUD_CENTRAL_LAYER=n -DCONFIG_ZMK_HUD_CENTRAL_OUTPUT=n -DCONFIG_ZMK_HUD_CENTRAL_CAPS=n
+    artifact-name: hud-v4-mods
+
+  - board: nice_nano//zmk
+    shield: velvet_right nice_view
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_HUD_CENTRAL_CHANNELS=n -DCONFIG_ZMK_HUD_CENTRAL_LAYER=n -DCONFIG_ZMK_HUD_CENTRAL_OUTPUT=n -DCONFIG_ZMK_HUD_CENTRAL_MODS=n
+    artifact-name: hud-v5-caps
+
   - board: nice_nano//zmk
     shield: velvet_right nice_view
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
-    artifact-name: velvet_right
+    artifact-name: hud-v6-full
+
   - board: nice_nano//zmk
     shield: settings_reset
+    artifact-name: settings_reset
