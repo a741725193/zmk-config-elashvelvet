@@ -596,11 +596,11 @@ rect.held, rect.combo.held {
 </g>
 <g transform="translate(784, 154)" class="key keypos-34">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">PgDn</text>
+<text x="0" y="0" class="key tap"><tspan style="font-size: 75%">&amp;deb_dec</tspan></text>
 </g>
 <g transform="translate(840, 140)" class="key keypos-35">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">Home</text>
+<text x="0" y="0" class="key tap"><tspan style="font-size: 75%">&amp;deb_inc</tspan></text>
 </g>
 <g transform="translate(896, 154)" class="key keypos-36">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
