@@ -85,8 +85,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - PgUp
-  - PgDn
-  - Home
+  - '&deb_dec'
+  - '&deb_inc'
   - End
   - INSERT
   - {t: ▽, type: trans}
