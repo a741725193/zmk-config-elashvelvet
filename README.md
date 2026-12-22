@@ -1,3 +1,9 @@
+按下和释放的默认防抖均为 **3 ms**。
+
+Press and release debounce both default to **3 ms**.
+
+---
+
 # zmk-config-velvet
 
 
