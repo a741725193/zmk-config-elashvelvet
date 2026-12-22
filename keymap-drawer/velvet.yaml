@@ -80,7 +80,7 @@ layers:
   - {t: ▽, type: trans}
   - AL MY COMPUTER
   - AL CALCULATOR
-  - {t: ▽, type: trans}
+  - '&studio_adv'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
