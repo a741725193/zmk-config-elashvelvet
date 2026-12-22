@@ -40,6 +40,12 @@
     };
 
     behaviors {
+        studio_adv: studio_adv {
+            compatible = "eyelash,behavior-studio-adv";
+            #binding-cells = <0>;
+            display-name = "Studio BLE 60s";
+        };
+
             deb_dec: deb_dec {
                 compatible = "eyelash,behavior-debounce-adjust";
                 #binding-cells = <0>;
@@ -103,7 +109,7 @@
 &kp GRAVE  &kp F1  &kp F2                &kp F3               &kp F4           &kp F5          &kp F6  &kp F7            &kp F8             &kp F9          &kp F10          &kp F11
 &kp F11    &trans  &kp C_PLAY_PAUSE      &kp C_VOL_DN         &kp C_VOLUME_UP  &trans  &trans  &trans  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE  &kp PIPE
 &kp F12    &trans  &kp C_AL_MY_COMPUTER  &kp C_AL_CALCULATOR  &trans           &trans  &trans  &trans  &kp PAGE_UP       &kp PAGE_DOWN      &kp HOME        &kp END          &kp INSERT
-&trans     &trans  &trans                &trans               &trans           &trans  &trans  &trans  &deb_dec            &deb_inc             &trans          &trans           &trans
+&trans     &trans  &trans                &studio_adv          &trans           &trans  &trans  &trans  &deb_dec            &deb_inc             &trans          &trans           &trans
            &trans  &trans                &trans               &trans           &trans          &trans  &trans            &trans             &trans          &trans
             >;
 
