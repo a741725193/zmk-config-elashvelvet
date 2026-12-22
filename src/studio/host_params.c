@@ -94,12 +94,11 @@ done:
     bt_conn_unref(conn);
 }
 
-#if IS_ENABLED(CONFIG_ZMK_DISPLAY) && IS_ENABLED(CONFIG_SHIELD_NICE_VIEW)
+#if IS_ENABLED(CONFIG_ZMK_DISPLAY)
 #include <stdio.h>
 #include <lvgl.h>
 #include <zmk/display.h>
 #include <zmk/events/layer_state_changed.h>
-#include "widgets/util.h"
 
 #define LINK_HOLD_MS 3000U
 static atomic_t layer_held;
@@ -121,21 +120,11 @@ static void draw_link(lv_obj_t *canvas) {
         bt_conn_unref(conn);
     }
 
-    // Match the orientation and theme of the nice!view profile panel.
-    lv_draw_label_dsc_t dsc;
-    lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
-    init_label_dsc(&dsc, LVGL_FOREGROUND, &lv_font_montserrat_14, LV_TEXT_ALIGN_CENTER);
-    canvas_draw_text(canvas, 0, 3, CANVAS_SIZE, &dsc, "BT ms");
-    canvas_draw_text(canvas, 0, 46, CANVAS_SIZE, &dsc, latency);
-    init_label_dsc(&dsc, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER);
-    canvas_draw_text(canvas, 0, 23, CANVAS_SIZE, &dsc, interval);
-    rotate_canvas(canvas);
-    lv_obj_invalidate(canvas);
+    lv_label_set_text_fmt(canvas, "BT %s ms\n%s", interval, latency);
 }
 
 static void render_link(struct k_work *work) {
     static lv_obj_t *canvas;
-    static uint8_t pixels[CANVAS_BUF_SIZE] __aligned(4);
     // Recheck elapsed time even for a refresh queued during a previous hold.
     bool held = atomic_get(&layer_held);
     uint32_t elapsed = k_uptime_get_32() - (uint32_t)atomic_get(&pressed_at);
@@ -151,9 +140,14 @@ static void render_link(struct k_work *work) {
     }
     if (zmk_display_is_initialized()) {
         if (!canvas) {
-            canvas = lv_canvas_create(lv_layer_top());
-            lv_canvas_set_buffer(canvas, pixels, CANVAS_SIZE, CANVAS_SIZE, CANVAS_COLOR_FORMAT);
-            lv_obj_align(canvas, LV_ALIGN_TOP_LEFT, 24, 0);
+            canvas = lv_label_create(lv_layer_top());
+            lv_obj_set_style_bg_color(canvas, lv_color_black(), 0);
+            lv_obj_set_style_bg_opa(canvas, LV_OPA_COVER, 0);
+            lv_obj_set_style_text_color(canvas, lv_color_white(), 0);
+            lv_obj_set_style_text_align(canvas, LV_TEXT_ALIGN_CENTER, 0);
+            lv_obj_set_style_text_font(canvas, &lv_font_montserrat_14, 0);
+            lv_obj_set_width(canvas, LV_PCT(100));
+            lv_obj_center(canvas);
         }
         draw_link(canvas);
         lv_obj_clear_flag(canvas, LV_OBJ_FLAG_HIDDEN);
