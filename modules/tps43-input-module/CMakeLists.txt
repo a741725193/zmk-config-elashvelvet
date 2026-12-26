@@ -42,7 +42,4 @@ endif()
 # Only the right half owns VCC-EXT and TPS43 RDY.
 if(CONFIG_INPUT_AZOTEQ_IQS5XX)
   target_sources(app PRIVATE src/power/tps43_power.c)
-  if(CONFIG_POWEROFF)
-    zephyr_link_libraries("-Wl,--wrap=sys_poweroff")
-  endif()
 endif()

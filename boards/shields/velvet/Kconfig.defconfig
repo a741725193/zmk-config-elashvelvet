@@ -20,13 +20,3 @@ endif
 
 # ZMK 4.1: BOARD_ENABLE_DCDC* Kconfig options are gone. Use &reg0 / &reg1
 # in the board's .dts instead — see ZMK 4.1 migration guide section 11.5.3.
-
-if ZMK_BACKLIGHT
-
-config PWM
-    default y
-
-config LED_PWM
-    default y
-
-endif # ZMK_BACKLIGHT
