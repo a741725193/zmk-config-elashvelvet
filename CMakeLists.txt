@@ -19,3 +19,7 @@ if(CONFIG_ZMK_SPLIT_ROLE_CENTRAL AND CONFIG_ZMK_STUDIO_TRANSPORT_BLE)
   )
   zephyr_link_libraries("-Wl,--wrap=zmk_ble_prof_select" "-Wl,--wrap=bt_conn_le_param_update")
 endif()
+
+if(CONFIG_ZMK_TPS43)
+  add_subdirectory(modules/tps43-input-module)
+endif()

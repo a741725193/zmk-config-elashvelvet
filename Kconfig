@@ -11,3 +11,5 @@ config EYELASH_DEBOUNCE_ADJUST
       zmk_debounce_update() and syncs it to the peripheral half. Also builds
       the zero-parameter eyelash,behavior-debounce-adjust behavior driver used
       by the Debounce +/- keys in the keymap.
+
+rsource "modules/tps43-input-module/Kconfig"

@@ -52,11 +52,7 @@ manifest:
     # Trackball: PMW3610 — replaced by the TPS43 trackpad on this branch
     # - name: zmk-driver-pmw3610-with-custom-studio-rpc
     #   import: true
-    # TPS43 (Azoteq IQS5xx) trackpad + Studio RPC
-    - name: tps43-input-module
-      remote: a741725193
-      revision: main
-      import: true
+    # TPS43 V5 driver and Studio RPC are vendored in modules/tps43-input-module.
     - name: zmk-behavior-runtime-sensor-rotate
       import: true
     - name: zmk-module-ble-management

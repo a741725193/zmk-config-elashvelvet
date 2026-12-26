@@ -39,7 +39,7 @@
     pinctrl-0 = <&velvet_i2c1_default>;
     pinctrl-1 = <&velvet_i2c1_sleep>;
     pinctrl-names = "default", "sleep";
-    clock-frequency = <100000>;
+    clock-frequency = <400000>;
 
     tps43: iqs5xx@74 {
         compatible = "azoteq,iqs5xx";
@@ -47,6 +47,15 @@
         status = "okay";
         reset-gpios = <&gpio1 0 GPIO_ACTIVE_LOW>;
         rdy-gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
+        report-rate-active-ms = <8>;
+        /* Keep first-touch latency low until ZMK enters System OFF. */
+        report-rate-idle-touch-ms = <12>;
+        report-rate-idle-ms = <16>;
+        report-rate-lp1-ms = <24>;
+        report-rate-lp2-ms = <32>;
+        bottom-beta = <5>;
+        stationary-threshold = <10>;
+        sleep-report-rate-lp2-ms = <250>;
         one-finger-tap;
         two-finger-tap;
         press-and-hold;
