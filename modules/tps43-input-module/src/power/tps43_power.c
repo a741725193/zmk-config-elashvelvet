@@ -1,12 +1,10 @@
 /* SPDX-License-Identifier: MIT
  * Velvet right: VCC-EXT supplies the TPS43. Use the board's control GPIO
- * and polarity, not the PWM backlight or the trackpad reset pin.
+ * and polarity independently of the nice!view supply.
  */
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/init.h>
-#include <zephyr/irq.h>
 #include <zephyr/kernel.h>
-#include <zephyr/sys/poweroff.h>
 #include <hal/nrf_gpio.h>
 #include <zmk/activity.h>
 #include "../../drivers/input/iqs5xx.h"
@@ -39,14 +37,12 @@ static int velvet_supply_init(void)
 SYS_INIT(velvet_supply_init, POST_KERNEL, 81);
 
 #if IS_ENABLED(CONFIG_POWEROFF)
-FUNC_NORETURN void __real_sys_poweroff(void);
-FUNC_NORETURN void __wrap_sys_poweroff(void);
+void velvet_arm_trackpad_wake(void);
 
-FUNC_NORETURN void __wrap_sys_poweroff(void)
+void velvet_arm_trackpad_wake(void)
 {
     const struct device *dev = DEVICE_DT_GET(TP_NODE);
     const struct iqs5xx_data *data = dev->data;
-    (void)irq_lock();
 
     /* Leave the VCC-EXT GPIO driven throughout automatic sleep. The
      * trackpad PM callback has already selected LP2 before TWIM stopped.
@@ -58,6 +54,5 @@ FUNC_NORETURN void __wrap_sys_poweroff(void)
                                      NRF_GPIO_PIN_SENSE_HIGH);
         }
     }
-    __real_sys_poweroff();
 }
 #endif
