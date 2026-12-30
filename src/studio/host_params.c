@@ -145,7 +145,7 @@ static void render_link(struct k_work *work) {
             lv_obj_set_style_bg_opa(canvas, LV_OPA_COVER, 0);
             lv_obj_set_style_text_color(canvas, lv_color_white(), 0);
             lv_obj_set_style_text_align(canvas, LV_TEXT_ALIGN_CENTER, 0);
-            lv_obj_set_style_text_font(canvas, &lv_font_montserrat_14, 0);
+            lv_obj_set_style_text_font(canvas, &lv_font_montserrat_16, 0);
             lv_obj_set_width(canvas, LV_PCT(100));
             lv_obj_center(canvas);
         }
